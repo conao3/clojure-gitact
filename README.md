@@ -1,4 +1,12 @@
-# gitact
+<p align="center"><img src="docs/assets/banner.png" alt="gitact: A Clojure library for finding changed Git files and matching paths with globs" width="880"></p>
+
+<p align="center"><strong>A Clojure library for finding changed Git files and matching paths with globs</strong></p>
+
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-gitact" alt="License"></a> <a href="https://github.com/conao3/clojure-gitact/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-gitact?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>gitact</h1>
 
 A Clojure library providing Git utility functions for detecting changed files and matching file paths with glob patterns.
 
