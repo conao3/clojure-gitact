@@ -5,7 +5,11 @@
   com.github.clj-easy/graal-build-time {:mvn/version "1.0.6"}}
 
  :aliases
- {:build
+ {:test
+  {:extra-paths ["test"]
+   :main-opts ["-m" "gitact.test-runner"]}
+
+  :build
   {:deps {com.github.liquidz/build.edn
           {:git/tag "0.11.266" :git/sha "849302d"}}
    :ns-default build-edn.main}}}

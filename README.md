@@ -4,7 +4,7 @@
 
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clojure-gitact" alt="License"></a> <a href="https://github.com/conao3/clojure-gitact/stargazers"><img src="https://img.shields.io/github/stars/conao3/clojure-gitact?style=flat" alt="GitHub stars"></a></p>
 
-<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+<p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 
 <h1>gitact</h1>
 
@@ -27,21 +27,30 @@ com.github.conao3/gitact {:git/url "https://github.com/conao3/clojure-gitact"
 
 ## Usage
 
-### Getting Changed Files
+### Getting changed files
 
-Retrieve a list of files that have changed compared to a specified branch:
+Compare the current working tree against a Git revision such as a branch, tag, or commit:
 
 ```clojure
 (require '[gitact.primitive :as gitact])
 
-;; Get all changed files compared to main branch
 (gitact/get-changed-files "main")
 ;; => ["src/core.clj" "test/core_test.clj"]
 ```
 
-This function combines the output of `git diff --name-only` and `git ls-files --others --exclude-standard` to include both modified tracked files and new untracked files.
+The result is a vector of unique paths relative to the repository root, with tracked changes first and non-ignored untracked files after them. Tracked paths can include deletions. Paths are decoded as UTF-8 without Git quoting, so whitespace and line breaks in filenames are preserved. A clean checkout returns an empty vector.
 
-### Glob Pattern Matching
+The optional second argument lets you select another checkout (or a directory inside it) and exclude untracked files:
+
+```clojure
+(gitact/get-changed-files "HEAD" {:dir "/path/to/checkout/src"
+                                 :include-untracked? false})
+;; => ["src/core.clj"]
+```
+
+If Git cannot run or rejects the revision, the function returns a `merr.core/MerrError` rather than a vector. Use `merr.core/error?` to check the result and `merr.core/data` for any available command, exit status, and stderr.
+
+### Matching paths with globs
 
 Match file paths against glob patterns:
 
@@ -57,10 +66,16 @@ Match file paths against glob patterns:
 (gitact/glob-match? "src/**/*.clj" "src/app/core.clj") ;; => true
 ```
 
+Globs use JVM filesystem rules, not Git pathspecs or shell expansion. For example, `src/**/*.clj` matches `src/app/core.clj` but not `src/core.clj`; use `src/{*.clj,**/*.clj}` to match both.
+
 ## Requirements
 
-- Clojure 1.11.3 or later
-- Git (available in PATH)
+- Clojure 1.11.3 or later (this project uses 1.12.8)
+- Git on `PATH` with support for `git diff --end-of-options`
+
+## Development
+
+Run `clojure -M:test` from the repository root. Tests use temporary local Git repositories and don't contact any remotes.
 
 ## License
 
