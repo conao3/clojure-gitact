@@ -31,6 +31,7 @@
 (defn get-changed-files
   "Returns distinct, repository-relative paths changed against a Git revision.
    Tracks Git's diff ordering, followed by non-ignored untracked paths.
+   A renamed file contributes both its old and new paths.
 
    :dir selects a directory in the checkout (defaults to the current directory).
    :include-untracked? defaults to true; set it to false for the Git diff alone.
@@ -44,6 +45,7 @@
                       root-dir (string/replace (:out root) #"\n\z" "")
                       tracked (merr-invoke-command "git" "--no-pager" "diff"
                                                    "--name-only" "-z" "--no-relative"
+                                                   "--no-renames"
                                                    "--no-ext-diff" "--no-textconv"
                                                    "--end-of-options" revision "--"
                                                    :dir root-dir)

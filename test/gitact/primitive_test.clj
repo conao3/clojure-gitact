@@ -112,6 +112,19 @@
             (shell/with-sh-dir (io/file repo "src")
               (t/is (= all (sut/get-changed-files "HEAD"))))))))))
 
+(t/deftest changed-files-rename-test
+  (with-repo
+    (fn [repo]
+      (write-path! repo "src/old.clj" "first line\nsecond line\n")
+      (commit! repo "Initial tree")
+      (io/make-parents (io/file repo "docs/new.clj"))
+      (git! repo "mv" "src/old.clj" "docs/new.clj")
+      (doseq [renames ["true" "copies" "false"]]
+        (t/testing (str "A rename lists both paths with diff.renames=" renames)
+          (git! repo "config" "diff.renames" renames)
+          (t/is (= ["docs/new.clj" "src/old.clj"]
+                   (sut/get-changed-files "HEAD" {:dir repo}))))))))
+
 (t/deftest changed-files-revision-test
   (with-repo
     (fn [repo]

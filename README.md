@@ -38,7 +38,7 @@ Compare the current working tree against a Git revision such as a branch, tag, o
 ;; => ["src/core.clj" "test/core_test.clj"]
 ```
 
-The result is a vector of unique paths relative to the repository root, with tracked changes first and non-ignored untracked files after them. Tracked paths can include deletions. Paths are decoded as UTF-8 without Git quoting, so whitespace and line breaks in filenames are preserved. A clean checkout returns an empty vector.
+The result is a vector of unique paths relative to the repository root, with tracked changes first and non-ignored untracked files after them. Tracked paths can include deletions. A renamed file contributes both its old and new paths, regardless of the `diff.renames` setting. Paths are decoded as UTF-8 without Git quoting, so whitespace and line breaks in filenames are preserved. A clean checkout returns an empty vector.
 
 The optional second argument lets you select another checkout (or a directory inside it) and exclude untracked files:
 
