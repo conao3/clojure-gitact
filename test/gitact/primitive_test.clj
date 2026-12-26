@@ -102,6 +102,7 @@
               all (sut/get-changed-files "HEAD" {:dir repo})]
           (t/testing "Tracked paths preserve whitespace, Unicode, and line breaks"
             (t/is (vector? tracked))
+            (t/is (= (count tracked) (count (set tracked))))
             (t/is (= #{staged "src/modified.clj" "removed.txt" "restored.txt"}
                      (set tracked))))
           (t/testing "Only non-ignored untracked paths are appended, with no duplicates"
