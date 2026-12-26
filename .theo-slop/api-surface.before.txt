@@ -1,0 +1,4 @@
+gitact.main/-main ([& _args])
+gitact.primitive/get-changed-files ([revision] [revision {:keys [dir include-untracked?], :or {include-untracked? true}}])
+gitact.primitive/glob-match? ([pattern path])
+gitact.primitive/merr-invoke-command ([& args])

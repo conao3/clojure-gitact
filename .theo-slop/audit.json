@@ -1,0 +1,29 @@
+{
+  "base": "30a4ab26309b39dc52fe14c2470b4123cb1c0171",
+  "scope": {
+    "src/gitact/main.clj": 5,
+    "src/gitact/primitive.clj": 67,
+    "test/gitact/primitive_test.clj": 168,
+    "test/gitact/test_runner.clj": 10,
+    ".clj-kondo/imports/merr/merr/hooks/merr.clj": 15
+  },
+  "findings": [
+    {
+      "id": "T1",
+      "category": "assertion gap",
+      "location": "test/gitact/primitive_test.clj:103-108",
+      "description": "Converting tracked to a set hides duplicates. The expected combined vector inherits them from tracked.",
+      "evidence": "Prepending the first path to each nonempty result in memory leaves changed-files-test passing.",
+      "recommendation": "Check (= (count tracked) (count (set tracked))) in this fixture."
+    }
+  ],
+  "zero_findings": [
+    "unfailable tests",
+    "redundant wrappers",
+    "comments restating code",
+    "dead legacy paths",
+    "duplicated logic",
+    "fixed sleeps",
+    "confirmed production bugs"
+  ]
+}

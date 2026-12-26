@@ -1,0 +1,37 @@
+{
+  "base": "30a4ab26309b39dc52fe14c2470b4123cb1c0171",
+  "environment": "Codex Cloud Linux, OpenJDK 21.0.13, Clojure CLI 1.12.8.1686, Git 2.56.1",
+  "command": "clojure -M:test",
+  "measurement": "Sequential fresh JVMs after clojure -P -M:test, Python perf_counter_ns around subprocess.run, includes startup. Other VM work may overlap.",
+  "runs": 10,
+  "tests_per_run": 5,
+  "assertions_per_run": 36,
+  "failures": 0,
+  "errors": 0,
+  "observed_flakes": 0,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "wall_ns": [
+    4087436212,
+    3645556333,
+    4127726943,
+    3613490631,
+    5939463428,
+    3739911253,
+    5082338714,
+    3634649081,
+    2897308290,
+    3080562543
+  ],
+  "median_ns": 3692733793
+}
