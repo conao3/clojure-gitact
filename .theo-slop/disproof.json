@@ -1,0 +1,85 @@
+{
+  "stage1": "4bfd702c5db90208778c4bde4d265390d78b768f",
+  "counts": {
+    "survived": 1,
+    "disproved": 0,
+    "vetoed": 0
+  },
+  "findings": [
+    {
+      "id": "T1",
+      "verdict": "survived",
+      "location": "test/gitact/primitive_test.clj:103-108",
+      "reason": "The mixed-file test accepts duplicate tracked entries shared by both vectors. A mutation restricted to vectors of length four or more passed all 36 assertions.",
+      "scope": "Test assertion defect only. Production uses distinct.",
+      "recommendation": "Assert (= (count tracked) (count (set tracked))) alongside membership."
+    }
+  ],
+  "supplemental_leads": [
+    {
+      "source": "10wh.md",
+      "verdict": "survived",
+      "scope": "Repeated-pattern benchmark only. No production batch caller.",
+      "geometric_mean": 2.86345,
+      "lower_95": 2.68171,
+      "pairs_ns_a_b": [
+        [
+          107761002,
+          32077227
+        ],
+        [
+          97770588,
+          35895418
+        ],
+        [
+          103128468,
+          37002235
+        ],
+        [
+          106464630,
+          40780797
+        ],
+        [
+          105872667,
+          36712939
+        ],
+        [
+          94682578,
+          33653320
+        ],
+        [
+          90968933,
+          37533385
+        ],
+        [
+          89636927,
+          33305307
+        ],
+        [
+          84934022,
+          31521500
+        ],
+        [
+          95128178,
+          32440735
+        ],
+        [
+          94755492,
+          29755234
+        ],
+        [
+          98912428,
+          28859940
+        ]
+      ]
+    },
+    {
+      "source": "ci-wins.md",
+      "verdict": "disproved",
+      "scope": "Unverified as a hosted CI speedup. Local staging omits cache transfer and build dependencies."
+    }
+  ],
+  "api_unchanged": true,
+  "victim_sleeps": 0,
+  "workflow_actions_lock_needed": false
+}
